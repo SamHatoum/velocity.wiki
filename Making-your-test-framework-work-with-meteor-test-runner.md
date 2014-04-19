@@ -5,5 +5,5 @@
 
 _NOTES:_
 
-1. _Future state: We can extract the FRAMEWORKS to a config file, much like Karma does this so the user be able to check in an mtr.conf.js in the /test directory which would customize mtr for them._
+1. _Future state: We can extract the FRAMEWORKS to a config file, much [like Karma does this](https://github.com/karma-runner/karma/blob/master/test/client/karma.conf.js#L6) so the user be able to check in an mtr.conf.js in the /test directory which would customize mtr for them._
 2. _Future state: We should use subscribe instead of using find so that the runner does the filtering of those files instead of the framework._
