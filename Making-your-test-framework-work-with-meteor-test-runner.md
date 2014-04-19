@@ -3,6 +3,6 @@
 2. When starting a test, call `Meteor.call('startTest', testId, framework, title)` (e.g. `Meteor.call('startTest', 'Leaderboard.givePoints.gives 5 points to the user', 'mocha-web', 'gives 5 points to the user')`)
 4. When the test completed, call `Meteor.call('postResult', testId, result)` (e.g. `Meteor.call('postResult', 'Leaderboard.givePoints.gives 5 points to the user', 'pass')`)
 
-NOTES:
+_NOTES:_
 
-We should use subscribe instead of using find in point 1 above, so that the runner does the filtering of those files instead of the framework.
+_We should use subscribe instead of using find in point 2 above, so that the runner does the filtering of those files instead of the framework._
