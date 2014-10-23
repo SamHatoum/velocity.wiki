@@ -51,11 +51,10 @@ Package.onUse(function(api) {
 **lib/server.coffee**
 
 ```coffee
-# velocity-boilerplate
-# Register test framework and perform tests if running in mirror
-
-thisTitle = 'boilerplate' # Name of this testing framework
-thisTestDir = 'boilerplate' # Expect tests to be in ./tests/thisTestDir
+# Name of this testing framework
+thisTitle = 'boilerplate'
+# Expect tests to be in ./tests/thisTestDir
+thisTestDir = 'boilerplate'
 
 if process.env.NODE_ENV != 'development'
   return # Silently, skip tests on production
@@ -84,21 +83,25 @@ Velocity?.registerTestingFramework? thisTitle,
 # Run tests if in mirror
 Meteor.startup ->
   if process.env.IS_MIRROR
-    # Callback results and completed to parent Meteor instance over DDP
+    # Callback results and completed to parent Meteor instance
     ddpParentConnection = DDP.connect process.env.PARENT_URL
     runTests()
 
 runTests = ->
   # This data would normally be output from your test framework and
-  # need to be tranlated into a format suitable for the `postResult` method
+  # need to be tranlated into a format suitable for the `postResult`
+  # method
   sampleTests = [
     {
-      id: thisTitle + ':grandparent:ancestor1:unique name' # internal only
-      name: 'unique name' # used by html-reporter
+      # id used internally only
+      id: thisTitle + ':grandparent:ancestor1:unique name'
+      # name used by html-reporter
+      name: 'unique name'
       framework: thisTitle
       isClient: true
       isServer: false
-      ancestors: ['ancestor1', 'grandparent'] # used by html-reporter
+      # ancestors used by html-reporter
+      ancestors: ['ancestor1', 'grandparent']
     }
     {
       id: thisTitle + ':grandparent:ancestor1:second test'
@@ -129,7 +132,7 @@ runTests = ->
         # Optional Failure Fields
         postData.failureType = 'expect' # or 'assert'
         postData.failureMessage = 'Expected true not false'
-        postData.failureStackTrace = 'Some long string not included here'
+        postData.failureStackTrace = 'Error.stack as string'
       ddpParentConnection.call 'postResult', postData, (error) ->
         console.log error if error
 
@@ -138,12 +141,15 @@ runTests = ->
       framework: thisTitle
   ), 2000
 
-# Step 5. The following ensures that reactive code pushes keep the mirror server
-# up to date (Copied from https://github.com/mad-eye/meteor-mocha-web/)
+# Step 5. The following ensures that reactive code pushes keep the
+# mirror server up to date
+# (Copied from https://github.com/mad-eye/meteor-mocha-web/)
 copyTestsToMirror = (file) ->
   Meteor.call "resetReports", {framework: thisTitle}, ->
-    relativeDest = file.relativePath.split(path.sep).splice(1).join(path.sep)
-    mirrorPath = path.join(process.env.PWD, ".meteor", "local", ".mirror")
+    relativeDest = \
+      file.relativePath.split(path.sep).splice(1).join(path.sep)
+    mirrorPath = \
+      path.join(process.env.PWD, ".meteor", "local", ".mirror")
     dest = path.join(mirrorPath, relativeDest)
     mkdirp.sync(dest)
     cmd = "cp " +  file.absolutePath + " " + dest
