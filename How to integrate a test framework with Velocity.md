@@ -36,7 +36,7 @@ Npm.depends({
 Package.onUse(function(api) {
   api.versionsFrom('METEOR@0.9.3.1');
   // Imply your test framework so that the app can use it as well
-  
+  // api.imply('some:testframework');
   // Although not strictly required, very nice
   api.use('coffeescript');
   // Check for latest version with `meteor show velocity:core`
