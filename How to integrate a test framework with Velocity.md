@@ -2,13 +2,11 @@ Each test framework requires a package to be created to interface with the `velo
 
 1. Register your framework using `Velocity.registerTestingFramework()`.<sup>1</sup>
 
-2. Optionally, to declare a pending test result, call the DDP method `postResult` on the parent Meteor server with a `result` option of `'pending'`.
+2. When a test is complete, call the DDP method `postResult` with a result of either `'passed'` or `'failed'`.
 
-3. When a test is complete, call the DDP method `postResult` with a result of either `'passed'` or `'failed'`.
+3. When all tests are complete, call the DDP method `completed` with one argument for the sole option of `framework`, containing your framework's name.
 
-4. When all tests are complete, call the DDP method `completed` with one argument for the sole option of `framework`, containing your framework's name.
-
-5. Find all relevant files from the `VelocityTestFiles` collection and copy them to the mirror.<sup>2</sup>
+4. Find all relevant files from the `VelocityTestFiles` collection and copy them to the mirror.<sup>2</sup>
 
 _NOTES:_
 
@@ -113,15 +111,8 @@ runTests = ->
     }
   ]
 
-  # Step 2. (optional) Mark each test as pending
-  sampleTests.forEach (test) ->
-    postData = _.clone test
-    postData.result = 'pending'
-    ddpParentConnection.call 'postResult', postData, (error) ->
-      console.log error if error
-
   Meteor.setTimeout (->
-    # Step 3. Mark each test as completed
+    # Step 2. Mark each test as completed
     sampleTests.forEach (test) ->
       postData = _.clone test
       # Randomly pass each sample test
@@ -136,12 +127,12 @@ runTests = ->
       ddpParentConnection.call 'postResult', postData, (error) ->
         console.log error if error
 
-    # Step 4. Mark the entire package as complete
+    # Step 3. Mark the entire package as complete
     ddpParentConnection.call 'completed',
       framework: thisTitle
   ), 2000
 
-# Step 5. The following ensures that reactive code pushes keep the
+# Step 4. The following ensures that reactive code pushes keep the
 # mirror server up to date
 # (Copied from https://github.com/mad-eye/meteor-mocha-web/)
 copyTestsToMirror = (file) ->
