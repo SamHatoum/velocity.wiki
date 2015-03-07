@@ -1,4 +1,4 @@
-The only think a mirror package needs to do, is implement the `Velocity.Mirror.start` method. Here's how:
+The only interface a mirror package needs to implement, is the `Velocity.Mirror.start` method. Here's how:
 
 ```javascript
   _.extend(Velocity.Mirror, {
