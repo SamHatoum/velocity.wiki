@@ -87,7 +87,7 @@ Meteor.startup ->
 
 runTests = ->
   # This data would normally be output from your test framework
-  # and need to be tranlated into a format suitable for the
+  # and need to be translated into a format suitable for the
   # `postResult` method
   sampleTests = [
     {
