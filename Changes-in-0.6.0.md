@@ -4,7 +4,7 @@
 
 velocity:core now supports Windows.
 
-## Improved Mirrors
+## Improved Stability
 
 We now use the Meteor Command Line Tool with some additions to spawn mirrors.
 This allows us to use the effort that the MDG puts into Meteor more effectively.
