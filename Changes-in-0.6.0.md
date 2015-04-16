@@ -20,4 +20,4 @@ export VELOCITY_DEBUG_MIRROR=jasmine-server-integration
 meteor
 ```
 
-After the mirror has started you can connect to the web debugger by browsing to `http://localhost:8080/debug?port=5858`. This works exactly the same way as `meteor debug` for your main app.
+After the mirror has started you can connect to the web debugger by browsing to `http://localhost:8080/debug?port=5858`. This works exactly the same way as `meteor debug` for your main app. You can find more info in the [official Meteor documentation](http://docs.meteor.com/#/full/meteordebug).
