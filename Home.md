@@ -1,1 +1,1 @@
-Welcome to the meteor-test-runner wiki!
+You can find up-to-date documentation on https://velocity.readme.io/docs.
